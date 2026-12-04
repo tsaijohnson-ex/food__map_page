@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>北教大美食地圖</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v6M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2.2 1.4-3 4-3 7h3v11"/></symbol>
+    <symbol id="i-drink" viewBox="0 0 24 24"><path d="M5 8h14M6 8l1.3 12.2a1 1 0 0 0 1 .8h7.4a1 1 0 0 0 1-.8L18 8M12 8l1.5-5H17"/></symbol>
+    <symbol id="i-snack" viewBox="0 0 24 24"><path d="M7.5 11.5a4.5 4.5 0 1 1 9 0zM8 12l4 9.5 4-9.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="28" height="28">北教大美食地圖</a>
+    <nav aria-label="主選單">
+      <a href="index.html" aria-current="page">首頁</a>
+      <a href="map.html">美食地圖</a>
+      <a href="oracle.html">今日吃什麼</a>
+      <a href="rank.html">人氣榜與回饋</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 主視覺：左文案行動呼籲 + 右迷你街道地圖預覽 -->
+  <section class="band yellow hero home-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag">和平東路二段 × 科技大樓站</p>
+          <h1>北教大美食地圖</h1>
+          <p class="sub">118巷、學校對面、學餐與科技大樓站周邊，正餐、飲料、甜點小吃一張圖直接看完。</p>
+          <div class="hero-cta">
+            <a class="pill primary" href="map.html">打開美食地圖 →</a>
+            <a class="pill" href="oracle.html">交給聖廚豬決定</a>
+          </div>
+          <div class="quick-areas" aria-label="涵蓋區域">
+            <span class="qa-label">收錄區域</span>
+            <a class="qa-chip" href="map.html">118巷</a>
+            <a class="qa-chip" href="map.html">學校對面</a>
+            <a class="qa-chip" href="map.html">學餐</a>
+            <a class="qa-chip" href="map.html">科技大樓站</a>
+          </div>
+        </div>
+
+        <!-- 純 SVG 街道示意預覽卡（可直接點擊進地圖） -->
+        <a class="hero-mapcard" href="map.html" aria-label="預覽並前往北教大美食地圖">
+          <svg viewBox="0 0 420 300" class="mini-map" aria-hidden="true">
+            <rect width="420" height="300" fill="var(--land)"/>
+            <!-- 街廓 -->
+            <rect x="20" y="20" width="110" height="80" rx="10" fill="var(--block)"/>
+            <rect x="165" y="20" width="120" height="80" rx="10" fill="var(--block)"/>
+            <rect x="315" y="20" width="85" height="80" rx="10" fill="var(--block)"/>
+            <rect x="20" y="145" width="90" height="135" rx="10" fill="var(--block)"/>
+            <!-- 校園 -->
+            <rect x="165" y="145" width="235" height="135" rx="14" fill="var(--campus)" stroke="var(--campus-edge)" stroke-width="3"/>
+            <text x="282" y="218" text-anchor="middle" fill="var(--fg)" font-weight="900" font-size="18" font-family="var(--font-display)">國立臺北教育大學</text>
+            <!-- 主要道路 -->
+            <path d="M0 122 H420" stroke="var(--road-edge)" stroke-width="24"/>
+            <path d="M0 122 H420" stroke="var(--road)" stroke-width="20"/>
+            <path d="M145 0 V300" stroke="var(--road-edge)" stroke-width="22"/>
+            <path d="M145 0 V300" stroke="var(--road)" stroke-width="18"/>
+            <!-- 118巷 & 311巷 -->
+            <path d="M88 122 V300" stroke="var(--lane-edge)" stroke-width="12"/>
+            <path d="M88 122 V300" stroke="var(--lane)" stroke-width="9"/>
+            <path d="M250 0 V122" stroke="var(--lane-edge)" stroke-width="12"/>
+            <path d="M250 0 V122" stroke="var(--lane)" stroke-width="9"/>
+            <!-- 捷運線 -->
+            <path d="M145 0 V300" stroke="var(--mrt)" stroke-width="4" stroke-dasharray="8 6" opacity=".8"/>
+            <!-- 路名 -->
+            <text x="290" y="127" text-anchor="middle" fill="var(--maptext)" font-size="11" font-weight="700">和平東路二段</text>
+            <text x="88" y="255" text-anchor="middle" fill="var(--maptext)" font-size="11" font-weight="700">118巷</text>
+            <!-- 三類示範圖標 -->
+            <g class="mpin p1" transform="translate(88 188)">
+              <circle r="15" fill="var(--food)" stroke="#fff" stroke-width="3"/>
+              <use href="#i-food" x="-8" y="-8" width="16" height="16" stroke="#ffd230" fill="none" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g class="mpin p2" transform="translate(248 64)">
+              <circle r="15" fill="var(--drink)" stroke="#fff" stroke-width="3"/>
+              <use href="#i-drink" x="-8" y="-8" width="16" height="16" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g class="mpin p3" transform="translate(145 86)">
+              <circle r="15" fill="var(--snack)" stroke="#111" stroke-width="2.5"/>
+              <use href="#i-snack" x="-8" y="-8" width="16" height="16" stroke="#111" fill="none" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="mapcard-badge">點我開始探索地圖 ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 兩大核心玩法分流（取代原本重複的步驟+三卡片） -->
+  <section class="band" id="modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec">肚子餓了，<em>怎麼找店？</em></h2>
+        <p class="sec-sub">有目標就自己逛地圖；選擇障礙發作，直接交給豬豬們吵出結果。</p>
+      </div>
+
+      <div class="mode-grid">
+        <!-- 左卡：自主逛地圖 -->
+        <a class="mode-card mode-map" href="map.html">
+          <div class="mode-top">
+            <span class="mode-kicker">01 / 自主探索</span>
+            <div class="mode-icons" aria-hidden="true">
+              <span class="c-food"><span class="mk"><svg class="ico"><use href="#i-food"/></svg></span></span>
+              <span class="c-drink"><span class="mk"><svg class="ico"><use href="#i-drink"/></svg></span></span>
+              <span class="c-snack"><span class="mk"><svg class="ico"><use href="#i-snack"/></svg></span></span>
+            </div>
+          </div>
+          <h3>直接逛美食地圖</h3>
+          <p>依 Google 地圖街道繪製的周邊示意圖，支援縮放、拖曳與關鍵字搜尋。</p>
+          <ol class="mini-steps">
+            <li><b>篩選區域與類別</b> — 只留下想吃的正餐、飲料或點心。</li>
+            <li><b>點圖標看簡介</b> — 價位、評分、營業時間與地址一次看完。</li>
+          </ol>
+          <span class="mode-go">前往美食地圖 →</span>
+        </a>
+
+        <!-- 右卡：聖廚豬占卜（沿用 oracle 黑金視覺做高反差焦點） -->
+        <a class="mode-card mode-oracle" href="oracle.html">
+          <span class="mode-kicker">02 / 選擇障礙救星</span>
+          <h3>今日吃什麼？</h3>
+          <p>選好區域和想吃的類型，叫<strong>天使豬</strong>跟<strong>惡魔豬</strong>吵到打起來，最後由<strong>聖廚豬</strong>端出命定答案。</p>
+          <div class="oracle-pills" aria-hidden="true">
+            <span>天使豬</span>
+            <span>VS</span>
+            <span>惡魔豬</span>
+            <span class="gold">→ 聖廚豬開鍋</span>
+          </div>
+          <span class="mode-go">馬上抽一間 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 本週最高票（保留原本 JS ID，升級帶分類圖示） -->
+  <section class="band yellow" id="hot">
+    <div class="wrap">
+      <div class="hot-head">
+        <h2 class="sec">本週<em>最高票</em></h2>
+        <a class="pill" href="rank.html">去投票、看完整榜單 →</a>
+      </div>
+      <ul class="hot3" id="hot3" aria-live="polite">
+        <li class="c-food has-ico">
+          <div class="hot-tag">
+            <span class="mk"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg></span>
+            <span class="hk">正餐</span>
+          </div>
+          <b id="hot-food">尚無投票</b>
+        </li>
+        <li class="c-drink has-ico">
+          <div class="hot-tag">
+            <span class="mk"><svg class="ico" aria-hidden="true"><use href="#i-drink"/></svg></span>
+            <span class="hk">飲料</span>
+          </div>
+          <b id="hot-drink">尚無投票</b>
+        </li>
+        <li class="c-snack has-ico">
+          <div class="hot-tag">
+            <span class="mk"><svg class="ico" aria-hidden="true"><use href="#i-snack"/></svg></span>
+            <span class="hk">點心</span>
+          </div>
+          <b id="hot-snack">尚無投票</b>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2 class="sec">有私藏口袋名單？<em>推薦給大家</em></h2>
+    <p class="foot-cta"><a class="btn" href="rank.html#feedback">推薦新店 / 回報資料錯誤</a></p>
+    <div class="foot-grid">
+      <div><h3>地點</h3><p>國立臺北教育大學<br>台北市大安區和平東路二段134號</p></div>
+      <div><h3>關於這張地圖</h3><p>街道依 Google 地圖繪製，店家位置為大略位置。</p></div>
+      <div><h3>資料提醒</h3><p>價位、營業時間可能變動，出門前請再用 Google 地圖確認。</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/data.js"></script>
+<script src="js/home.js"></script>
+<script src="js/anim.js"></script>
+</body>
+</html>
